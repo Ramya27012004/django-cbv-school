@@ -1,0 +1,28 @@
+{% extends 'app/dummy.html' %}
+
+{% block title %}
+<title>school_detail</title>
+{% endblock %}
+{% block body_block %}
+    <center>
+
+
+        <h1>school_detail</h1>
+
+        <h1>school name is {{RSO.scname}}</h1>
+        <h1>school loc is {{RSO.scloc}}</h1>
+        <h1>school pri is {{RSO.scpri}}</h1>
+        
+    <hr>
+        <h1>students details</h1>   
+    {% for stu in RSO.students.all %}
+        <h1>{{ stu.stname }}  </h1>
+        <h1>{{ stu.stage }}</h1>
+        {% endfor %}
+    
+
+    <h1> <a href="{% url 'SchoolUpdate' pk=RSO.pk %}" class="btn btn-dark"></a> SchoolUpdate</h1>
+        <h1> <a href="{% url 'SchoolDelete' pk=RSO.pk %}" class="btn btn-dark"></a> SchoolUpdate</h1>
+
+    </center>
+{% endblock %}
